@@ -1,0 +1,27 @@
+# CodeIgniter runtime cache & session files
+application/cache/*
+!application/cache/index.html
+!application/cache/.htaccess
+!application/cache/sessions/
+application/cache/sessions/*
+!application/cache/sessions/.gitkeep
+!application/cache/sessions/index.html
+
+# CodeIgniter log files
+application/logs/*
+!application/logs/index.html
+!application/logs/.htaccess
+
+# Scratch / temporary files
+/c
+_ci3tmp/
+.zcode/
+*.zip
+test_*.ps1
+
+# OS / Editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

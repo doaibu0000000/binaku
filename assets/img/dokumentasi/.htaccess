@@ -1,0 +1,4 @@
+# Folder ini hanya menyajikan gambar; larang eksekusi skrip apa pun
+<FilesMatch "\.(?i:php|phtml|php\d)$">
+  Require all denied
+</FilesMatch>

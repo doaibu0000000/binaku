@@ -1,0 +1,16 @@
+# TKQ Binaul Iman: clean URLs (CodeIgniter 3)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /binaku/
+
+    # Blokir akses langsung ke folder internal
+    RewriteRule ^(application|system|database)(/.*)?$ - [F,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 index.php
+</IfModule>

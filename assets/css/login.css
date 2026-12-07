@@ -1,0 +1,327 @@
+/* Login TKQ Binaul Iman: kartu gelap di atas latar hijau */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #e8e8e8;
+}
+
+.form-bg {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 8px 16px 40px;
+  /* lembar tumpukan kartu yang diputar bisa menjorok keluar layar */
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.38) 0%, rgba(255,255,255,.12) 20%, transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(16,172,132,.26) 0%, rgba(16,172,132,.11) 30%, transparent 60%),
+    radial-gradient(ellipse at 50% 90%, rgba(0,180,120,.15) 0%, transparent 35%),
+    radial-gradient(circle at center, #16493a, #0b2e23 45%, #041b13 75%, #010d09);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.login-wrap { width: 100%; position: relative; z-index: 1; }
+
+.logo-atas {
+  width: 160px;
+  margin: clamp(28px, 8vh, 88px) auto 0;
+}
+
+.logo-atas img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45));
+}
+
+.form-container {
+  max-width: 476px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+/* kartu utama: satu kotak lurus; kotak belakang miring berada persis di belakangnya
+   (tanpa z-index di sini agar pseudo -1 benar-benar masuk ke belakang kartu) */
+.form-horizontal {
+  position: relative;
+  text-align: left;
+  background-color: #101010;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 26px 30px 12px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .6);
+}
+
+/* lembar tumpukan: jauh lebih gelap dari kartu depan, miring berlawanan arah
+   dengan menjorokan tegas di keempat sudut (pola referensi karantina) */
+.form-horizontal::before,
+.form-horizontal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #161616;
+  border-radius: 8px;
+  background-color: #020202;
+  transform: rotate(2.6deg) translateY(4px);
+  z-index: -1;
+}
+.form-horizontal::after { transform: rotate(-2.6deg) translateY(4px); }
+
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border-radius: 3px;
+}
+
+/* banner di atas adalah yayasan induknya; baris ini menegaskan lembaga yang memakai aplikasi */
+.login-sekolah {
+  margin: -6px 0 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9a9a9a;
+}
+.login-sekolah b { color: #e8e8e8; }
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.alert svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; }
+.alert p { margin: 0; }
+.alert.ok   { background: rgba(29, 209, 161, .12); border: 1px solid rgba(29, 209, 161, .35); color: #9ff0d9; }
+.alert.err  { display: none; }
+.alert.info { background: rgba(84, 152, 255, .12); border: 1px solid rgba(84, 152, 255, .35); color: #b9d4ff; }
+
+
+.form-group {
+  display: flex;
+  align-items: center;
+  background-color: #2b2b2b;
+  border: 1px solid #3c3c3c;
+  border-radius: 3px;
+  margin: 0 0 15px;
+  transition: border-color .2s;
+}
+.form-group:focus-within { border-color: #3cbf83; }
+
+.input-icon,
+.input-view {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #a3a3a3;
+}
+.input-icon svg { width: 17px; height: 17px; }
+
+.form-control {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 2px 10px 2px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #e8e8e8;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+}
+.form-control::placeholder { color: rgba(255, 255, 255, .78); font-size: 14px; text-transform: capitalize; }
+
+.eye {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #a3a3a3;
+}
+.eye svg { width: 20px; height: 20px; }
+.eye svg[hidden] { display: none; }
+.eye::after { content: ""; position: absolute; inset: -3px; }
+.eye:hover { color: #d8d8d8; }
+
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 6px;
+}
+
+#cvCaptcha {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 50px;
+  background: #fff;
+  border: 1px solid #4a4a4a;
+  border-radius: 5px;
+}
+
+.btn-refresh {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #b9b9b9;
+  cursor: pointer;
+}
+.btn-refresh svg { width: 19px; height: 19px; transition: transform .45s; }
+.btn-refresh:hover { color: #fff; }
+.btn-refresh.putar svg { transform: rotate(180deg); }
+
+.captcha-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #9a9a9a;
+  border-radius: 0;
+  color: #f0f0f0;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: .12em;
+  outline: none;
+}
+.captcha-input::placeholder { color: rgba(255, 255, 255, .82); text-transform: capitalize; }
+.captcha-input:focus { border-bottom-color: #3cbf83; }
+
+.btn-wrap { margin: 8px 0 0; }
+
+.btnlogin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  background: #157649;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.btnlogin:hover,
+.btnlogin:focus-visible { background: #11613b; }
+
+/* jalur pendaftaran: baris tenang di bawah tombol utama */
+.daftar-baris {
+  text-align: center;
+  font-size: 13.5px;
+  color: #9a9a9a;
+  margin-bottom: 10px;
+  padding: 12px 0 6px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.link-daftar {
+  display: inline-block;
+  color: #7fdcae;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 3px;
+  transition: color .2s;
+}
+.link-daftar:hover { color: #a5e8c8; text-decoration: underline; }
+
+/* fokus tombol mata tidak diberi kotak/latar sendiri: garis fokus .form-group
+   di sekelilingnya sudah menjadi indikatornya */
+.btn-refresh:focus-visible,
+.btnlogin:focus-visible,
+.link-daftar:focus-visible { outline: 2px solid #3cbf83; outline-offset: 2px; }
+
+/* sembunyikan tombol reveal bawaan Microsoft Edge agar tidak dobel dengan tombol mata kustom */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+
+@keyframes goyang {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.form-horizontal.shake { animation: goyang .45s; }
+
+/* Android / layar sempit: konten di tengah vertikal, kartu jadi acuan */
+@media (max-width: 600px) {
+  .form-bg { display: flex; flex-direction: column; padding: 16px 14px; }
+  .login-wrap { width: 100%; margin: auto 0; }
+  .logo-atas { width: 124px; margin: 0 auto; }
+  .form-container { margin-top: 18px; }
+  .form-horizontal { padding: 20px 16px 10px; }
+  .captcha-row { gap: 4px; }
+  .captcha-row #cvCaptcha { width: 100px; height: 33px; }
+  .captcha-row .btn-refresh { position: relative; width: 28px; }
+  .captcha-row .btn-refresh::after { content: ""; position: absolute; inset: -8px; }
+  .captcha-input { font-size: 12px; letter-spacing: 0; }
+}
+
+/* layar cukup tinggi: kartu tepat di tengah layar, logo melayang di atasnya */
+@media (max-width: 600px) and (min-height: 800px) {
+  .login-wrap { position: relative; }
+  .form-container { margin-top: 0; }
+  .logo-atas {
+    position: absolute;
+    bottom: calc(100% + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* SweetAlert2: popup gagal senada tema */
+.swal2-container.swal2-backdrop-show { background: transparent !important; }
+.swal2-container .swal2-popup {
+  width: 450px;
+  max-width: calc(100vw - 24px);
+  background: #141414;
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  color: #d2d2d2;
+  padding: 0 0 1.6em;
+}
+.swal2-container .swal2-title {
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 800;
+  color: #ececec;
+  margin: 0 0 6px;
+}
+.swal2-container .swal2-html-container { font-size: 15px; color: #d2d2d2; }
+.swal2-container .swal2-confirm.swal2-styled {
+  background: #157649;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: none;
+}
