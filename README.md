@@ -25,7 +25,7 @@
 <br />
 
 <div align="center">
-  <img src="docs/screenshots/05-guru-perkembangan-mingguan.png" alt="Grafik Perkembangan 6 Aspek PAUD/TKQ - TKQ Binaul Iman" width="100%" />
+  <img src="docs/screenshots/05-guru-perkembangan-mingguan.webp" alt="Grafik Perkembangan 6 Aspek PAUD/TKQ - TKQ Binaul Iman" width="100%" />
   <br />
   <sub><em>Grafik perkembangan interaktif 6 aspek PAUD/TKQ (mingguan &amp; bulanan) dengan predikat otomatis (BSB, BSH, MB, BB) dan kartu penilaian bintang kelas.</em></sub>
 </div>
@@ -51,7 +51,7 @@
 Halaman autentikasi dengan desain kartu arsip bertumpuk bernuansa emerald, validasi input berbahasa Indonesia, serta proteksi **CAPTCHA** acak berbasis sesi dan pendaftaran mandiri orang tua terverifikasi NIK 16 digit.
 
 <div align="center">
-  <img src="docs/screenshots/01-login.png" alt="Halaman Login TKQ Binaul Iman" width="540" />
+  <img src="docs/screenshots/01-login.webp" alt="Halaman Login TKQ Binaul Iman" width="540" />
 </div>
 
 ---
@@ -62,11 +62,11 @@ Memantau kehadiran guru dan siswa secara agregat (termasuk grafik tren kehadiran
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/02-admin-dashboard.png" alt="Beranda Eksekutif Admin" width="100%" />
+      <img src="docs/screenshots/02-admin-dashboard.webp" alt="Beranda Eksekutif Admin" width="100%" />
       <p align="center"><sub><b>Beranda Eksekutif Admin</b> — KPI guru hadir, tautan orang tua, grafik tren 7 hari, kapasitas kelas &amp; agenda.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/03-admin-laporan.png" alt="Laporan Eksekutif Sekolah" width="100%" />
+      <img src="docs/screenshots/03-admin-laporan.webp" alt="Laporan Eksekutif Sekolah" width="100%" />
       <p align="center"><sub><b>Laporan Sekolah Lintas Kelas</b> — Rekap kehadiran, rata-rata asesmen bintang, capaian hafalan &amp; ekspor Excel/PDF.</sub></p>
     </td>
   </tr>
@@ -80,18 +80,18 @@ Ruang kerja wali kelas untuk mencatat absensi harian murid, menerima notifikasi 
 <table>
   <tr>
     <td width="54%" valign="top">
-      <img src="docs/screenshots/04-guru-dashboard.png" alt="Beranda Wali Kelas" width="100%" />
+      <img src="docs/screenshots/04-guru-dashboard.webp" alt="Beranda Wali Kelas" width="100%" />
       <p align="center"><sub><b>Beranda Wali Kelas</b> — Ringkasan kehadiran kelas, observasi terbaru, izin murid &amp; agenda lembaga.</sub></p>
     </td>
     <td width="46%" valign="top">
-      <img src="docs/screenshots/06-guru-perkembangan-bulanan.png" alt="Grafik Perkembangan 6 Bulan & Penilaian Bintang Kelas" width="100%" />
+      <img src="docs/screenshots/06-guru-perkembangan-bulanan.webp" alt="Grafik Perkembangan 6 Bulan & Penilaian Bintang Kelas" width="100%" />
       <p align="center"><sub><b>Grafik 6 Bulan Terakhir &amp; Penilaian Bintang</b> — Input nilai bintang seluruh murid per aspek dalam satu layar.</sub></p>
     </td>
   </tr>
 </table>
 
 <div align="center">
-  <img src="docs/screenshots/07-rapor-a4.png" alt="Cetak Rapor Semester PAUD/TKQ A4" width="600" />
+  <img src="docs/screenshots/07-rapor-a4.webp" alt="Cetak Rapor Semester PAUD/TKQ A4" width="600" />
   <br />
   <sub><b>Rapor Semester Formal (A4 Siap Cetak / PDF)</b> — Memuat identitas peserta didik, deskripsi capaian 6 aspek, rekap hafalan surat/doa/hadits/Iqra, kehadiran &amp; kolom tanda tangan resmi.</sub>
 </div>
@@ -104,18 +104,18 @@ Dirancang akrab dan responsif baik di layar desktop maupun ponsel, mendukung **m
 <table>
   <tr>
     <td width="67%" valign="top">
-      <img src="docs/screenshots/08-orangtua-desktop.png" alt="Portal Orang Tua Tampilan Desktop" width="100%" />
+      <img src="docs/screenshots/08-orangtua-desktop.webp" alt="Portal Orang Tua Tampilan Desktop" width="100%" />
       <p align="center"><sub><b>Beranda Orang Tua (Desktop)</b> — Switcher multi-anak, persentase hadir bulanan, ringkasan 6 aspek &amp; target murojaah.</sub></p>
     </td>
     <td width="33%" valign="top" align="center">
-      <img src="docs/screenshots/09-orangtua-mobile.png" alt="Portal Orang Tua Tampilan Mobile" width="265" />
+      <img src="docs/screenshots/09-orangtua-mobile.webp" alt="Portal Orang Tua Tampilan Mobile" width="265" />
       <p align="center"><sub><b>Tampilan Mobile</b> — Hero ringkas, grid aksi cepat 4&times;2, strip KPI &amp; navigasi bawah.</sub></p>
     </td>
   </tr>
 </table>
 
 <div align="center">
-  <img src="docs/screenshots/10-hafalan-murojaah.png" alt="Daftar Hafalan dan Target Murojaah Rumah" width="88%" />
+  <img src="docs/screenshots/10-hafalan-murojaah.webp" alt="Daftar Hafalan dan Target Murojaah Rumah" width="88%" />
   <br />
   <sub><b>Hafalan &amp; Murojaah Rumah</b> — Progres Surat Pendek, Doa Harian, Hadits Pilihan &amp; Iqra beserta target latihan di rumah dari wali kelas.</sub>
 </div>
